@@ -1,3 +1,5 @@
+import { sitePath } from "@/sitePath";
+
 export type ExternalLink = { label: string; href: string };
 export type Project = {
   category: string;
@@ -71,7 +73,7 @@ export const experience: readonly TimelineEntry[] = [
   {
     organization: { label: "IT Park", href: "https://www.it-park.uz/en/itpark/about" },
     role: "Frontend & Backend Mentor",
-    image: "/experience/it-park.webp",
+    image: sitePath("/experience/it-park.webp"),
     description: "IT Park helps technology companies and founders in Uzbekistan turn early ideas into businesses. It runs startup programs and technical workshops, and helps teams bring their products to market with legal, marketing, and accounting support.",
     skills: ["Mentoring", "JavaScript", "React", "Redux Toolkit"],
     start: "2023-02",
@@ -81,7 +83,7 @@ export const experience: readonly TimelineEntry[] = [
   {
     organization: { label: "Kwork", href: "https://kwork.com/" },
     role: "Freelance Developer",
-    image: "/experience/kwork.webp",
+    image: sitePath("/experience/kwork.webp"),
     description: "Kwork is a freelance marketplace for services including web development, design, and marketing. Freelancers list what they offer in a service catalog, where clients can compare prices and deliverables before placing an order.",
     skills: ["Client Collaboration", "SvelteKit", "TypeScript", "Tailwind CSS", "JavaScript"],
     start: "2025-05",
@@ -91,7 +93,7 @@ export const experience: readonly TimelineEntry[] = [
   {
     organization: { label: "Univora", href: "https://univora.uz/en" },
     role: "Frontend Developer Intern",
-    image: "/experience/univora.webp",
+    image: sitePath("/experience/univora.webp"),
     description: "Univora develops custom applications and digitizes everyday workflows for organizations. Its products include UniTest for online assessments, Raqamli Maktab for school administration, and UniPark for parking management.",
     skills: ["React", "TypeScript", "Zustand", "TanStack Query", "Docker", "Nginx"],
     start: "2026-07",
@@ -101,7 +103,7 @@ export const experience: readonly TimelineEntry[] = [
   {
     organization: { label: "Itransition", href: "https://www.itransition.com/" },
     role: "Frontend Developer Intern",
-    image: "/experience/itransition.webp",
+    image: sitePath("/experience/itransition.webp"),
     description: "Itransition is a global software engineering and IT consulting company. It helps organizations turn ideas into working products, modernize existing applications, and keep those systems running through testing, maintenance, and support.",
     skills: ["Frontend Development", "React", "TypeScript", "Git", "Teamwork"],
     start: "2026-12",
@@ -112,7 +114,7 @@ export const education: readonly TimelineEntry[] = [
   {
     role: "B.S. Computer Science",
     organization: { label: "PDP University", href: "https://university.pdp.uz/" },
-    image: "/experience/pdp.webp",
+    image: sitePath("/experience/pdp.webp"),
     description: "PDP University is a technology-focused university in Tashkent. Its undergraduate programs cover programming, software development, and how to design and evaluate IT systems.",
     skills: ["ITS", "Data Structures", "Algorithms", "Node.js", "Python", "BSA", "Enterprise in IT", "Philosophy", "Management", "Leadership"],
     start: "2025-10",
@@ -122,7 +124,7 @@ export const education: readonly TimelineEntry[] = [
   {
     role: "Peer-to-Peer Program",
     organization: { label: "School 21", href: "https://21-school.uz/" },
-    image: "/experience/school-21.webp",
+    image: sitePath("/experience/school-21.webp"),
     description: "School 21 offers tuition-free, project-based IT training. Participants learn at their own pace by solving programming challenges, collaborating, and reviewing each other’s work.",
     skills: ["C", "Linux", "Bash", "Git", "Algorithms", "Self-Learning", "Python", "Networking", "PostgreSQL", "Responsibility"],
     start: "2026-07",
@@ -133,7 +135,7 @@ export const volunteering: readonly TimelineEntry[] = [
   {
     role: "Volunteer",
     organization: { label: "IT Community of Uzbekistan", href: "https://itcom.uz/" },
-    image: "/experience/it-community.webp",
+    image: sitePath("/experience/it-community.webp"),
     description: "IT Community of Uzbekistan connects students, developers, and tech professionals across the country. It organizes meetups, hackathons, and career events where people can learn and meet others in the field.",
     skills: ["Teamwork", "Communication", "Event Organization", "Community Building"],
     start: "2025-12",
@@ -215,7 +217,7 @@ export const projects: readonly Project[] = [
     title: "Aven",
     category: "IELTS practice & learning platform",
     featured: {
-      image: "/projects/aven.jpg",
+      image: sitePath("/projects/aven.jpg"),
       imageAlt: "Aven’s IELTS preparation website",
       description: "An IELTS practice platform that helps students track progress and teachers plan lessons around recurring mistakes.",
       contribution: "I separated features into modules while keeping the backend deployable as a single application.",
@@ -332,7 +334,7 @@ export const projects: readonly Project[] = [
   {
     title: "Tire Media",
     preview: {
-      image: "/projects/tire_media.webp",
+      image: sitePath("/projects/tire_media.webp"),
       imageAlt: "Tire Media’s business software website",
     },
     category: "Business software showcase",
@@ -353,7 +355,7 @@ export const projects: readonly Project[] = [
     title: "Tech House",
     category: "E-commerce storefront",
     featured: {
-      image: "/projects/tech_house.webp",
+      image: sitePath("/projects/tech_house.webp"),
       imageAlt: "Tech House storefront with product categories and featured deals",
       description: "A technology storefront with a product catalog, category navigation, and featured deals.",
       contribution: "I organized the TypeScript frontend around reusable catalog components and client-side routes so browsing felt consistent across views.",
@@ -391,7 +393,7 @@ export const projects: readonly Project[] = [
     title: "Samo",
     category: "Travel companion",
     featured: {
-      image: "/projects/samo.webp",
+      image: sitePath("/projects/samo.webp"),
       imageAlt: "Samo’s trip personalization screen with travel categories and places to visit",
       description: "An Uzbekistan travel companion with landmark discovery, multi-day routes, and an AI voice guide.",
       contribution: "I worked on the FastAPI backend that supplies landmark and transit data for route planning. The voice guide uses a curated collection of local landmarks and cultural notes.",

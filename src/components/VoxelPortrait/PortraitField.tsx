@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/sitePath";
 import Image from "next/image";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { MediaCaption } from "../MediaCaption/MediaCaption";
@@ -9,7 +10,7 @@ import { createTileHover } from "./tileHover";
 import { paintSlideProgress } from "./slideProgress";
 import s from "./VoxelPortrait.module.scss";
 
-const photos = Array.from({ length: 6 }, (_, index) => `/hero/hero_photo_${index + 1}.webp`);
+const photos = Array.from({ length: 6 }, (_, index) => sitePath(`/hero/hero_photo_${index + 1}.webp`));
 const leftPhotos = [0, 1, 2, 3];
 const bottomPhoto = [3];
 const progressSlot = 1;

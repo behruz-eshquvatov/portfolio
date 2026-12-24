@@ -1,3 +1,4 @@
+import { sitePath } from "@/sitePath";
 import type { Metadata } from "next";
 import { aboutLedger, contact, hero, profile, projects, socials, stack } from "@/data/portfolio";
 import s from "./resume.module.scss";
@@ -11,8 +12,8 @@ export default function Resume() {
   return (
     <main className={s.resume}>
       <nav className={s.actions} aria-label="Résumé actions">
-        <a href="/">← Portfolio</a>
-        <a href="/behruz-eshquvatov-resume-a4.pdf" download="Behruz Eshquvatov - Resume A4.pdf">Download A4 PDF</a>
+        <a href={sitePath("/")}>← Portfolio</a>
+        <a href={sitePath("/behruz-eshquvatov-resume-a4.pdf")} download="Behruz Eshquvatov - Resume A4.pdf">Download A4 PDF</a>
       </nav>
       <header className={s.header}>
         <h1>{profile.name}</h1>

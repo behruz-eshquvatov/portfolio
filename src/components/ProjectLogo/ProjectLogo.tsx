@@ -1,3 +1,4 @@
+import { sitePath } from "@/sitePath";
 import { VoxelImage } from "../VoxelImage/VoxelImage";
 import avenLogo from "../../../public/logos/aven-logo.png";
 import gigaplayLogo from "../../../public/logos/gigaplay-logo.png";
@@ -14,7 +15,7 @@ const logoSettings = {
 
 const logos = new Map([
   ["Samo", {
-    src: "/logos/samo-logo.png",
+    src: sitePath("/logos/samo-logo.png"),
     settings: {
       ...logoSettings,
       columns: 56,
@@ -26,7 +27,7 @@ const logos = new Map([
     className: `${s.logo} ${s.compactLogo}`,
   }],
   ["Unitest", {
-    src: "/logos/uni-test-logo.png",
+    src: sitePath("/logos/uni-test-logo.png"),
     settings: {
       ...logoSettings,
       columns: 56,
@@ -37,7 +38,7 @@ const logos = new Map([
     className: `${s.logo} ${s.compactLogo}`,
   }],
   ["Tire Media", {
-    src: "/logos/tire-media-logo.png",
+    src: sitePath("/logos/tire-media-logo.png"),
     settings: {
       ...logoSettings,
       rows: 32,
@@ -47,7 +48,7 @@ const logos = new Map([
     className: `${s.logo} ${s.tireMediaLogo}`,
   }],
   ["Tech House", {
-    src: "/logos/tech-house-logo.png",
+    src: sitePath("/logos/tech-house-logo.png"),
     settings: {
       ...logoSettings,
       maxLight: 0.72,
@@ -57,18 +58,18 @@ const logos = new Map([
     className: s.logo,
   }],
   ["M-Family", {
-    src: "/logos/m-family-logo.svg",
+    src: sitePath("/logos/m-family-logo.svg"),
     settings: { ...logoSettings, crop: undefined },
     className: s.logo,
   }],
   ["CareTrack MRMS", {
-    src: "/logos/caretrack-logo.svg",
+    src: sitePath("/logos/caretrack-logo.svg"),
     settings: { ...logoSettings, crop: undefined, palette: { ink: "#0f172a", paper: "#5eead4" } },
     className: s.logo,
   }],
   ["Aven", { src: avenLogo.src, settings: { ...logoSettings, palette: { ink: "#091324", paper: "#00ffcf" } }, className: s.logo }],
   ["Trekbook", {
-    src: "/logos/trekbook-logo.svg",
+    src: sitePath("/logos/trekbook-logo.svg"),
     settings: { ...logoSettings, columns: 142, rows: 68, crop: undefined, palette: { ink: "#292d79", paper: "#d0d1ec" } },
     className: `${s.logo} ${s.trekbookLogo}`,
   }],

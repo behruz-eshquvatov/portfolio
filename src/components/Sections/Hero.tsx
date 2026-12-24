@@ -1,3 +1,4 @@
+import { sitePath } from "@/sitePath";
 import { hero, profile } from "@/data/portfolio";
 import { ArrowUpRight } from "lucide-react";
 import { BracketCta } from "../BracketCta/BracketCta";
@@ -11,7 +12,7 @@ export function Hero() {
       <div className={s.top}>
         <span className={s.status}>{profile.status}</span>
         <div className={s.actions}>
-          <BracketCta href="/resume" label={hero.resumeCta} />
+          <BracketCta href={sitePath("/resume/")} label={hero.resumeCta} />
           <BracketCta href="#contact" label={hero.contactCta} icon={<ArrowUpRight size={15} aria-hidden="true" />} />
         </div>
       </div>

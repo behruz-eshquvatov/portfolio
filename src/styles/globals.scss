@@ -1,7 +1,7 @@
 @use "variables" as v;
 :root {
-  --cursor-default: url("/cursors/pointer.svg") 6 1, default;
-  --cursor-pointer: url("/cursors/arrow.svg") 12 1, pointer;
+  --cursor-default: url("#{$base-path}/cursors/pointer.svg") 6 1, default;
+  --cursor-pointer: url("#{$base-path}/cursors/arrow.svg") 12 1, pointer;
   cursor: var(--cursor-default);
   --header-height: 64px;
   --color-bg-primary: #f2efe3;

@@ -53,7 +53,7 @@ function paintLine(line: Line, progress: number, { bandWidth = 184, bandRatio = 
 /** Drive a manual reveal from an existing timeline using a progress value from 0 to 1. */
 export function bindNoiseReveal(element: HTMLElement, band: Band = {}) {
   const word = element.querySelector<HTMLElement>("[data-noise-word]");
-  const supported = CSS.supports("mask-image", 'url("/textures/about-dither.png")');
+  const supported = CSS.supports("mask-image", 'url("mask.png")');
 
   return {
     paint(progress: number) {
@@ -87,7 +87,7 @@ export function NoiseReveal(props: NoiseRevealProps) {
 
   useEffect(() => {
     const element = root.current;
-    if (!element || mode === "manual" || !CSS.supports("mask-image", 'url("/textures/about-dither.png")')) return;
+    if (!element || mode === "manual" || !CSS.supports("mask-image", 'url("mask.png")')) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;

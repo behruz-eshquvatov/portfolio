@@ -17,7 +17,7 @@
       inset: 0;
       pointer-events: none;
       user-select: none;
-      mask: url("/textures/about-dither.png") repeat-y 0 0 / 2048px 8px;
+      mask: url("#{$base-path}/textures/about-dither.png") repeat-y 0 0 / 2048px 8px;
     }
 
     .green {

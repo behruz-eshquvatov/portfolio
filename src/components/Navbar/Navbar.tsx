@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/sitePath";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { contact, navigation, profile, socials } from "@/data/portfolio";
@@ -197,7 +198,7 @@ export function Navbar() {
               {item}<ArrowUpRight />
             </a>
           ))}
-          <a href="/resume">View résumé<ArrowUpRight /></a>
+          <a href={sitePath("/resume/")}>View résumé<ArrowUpRight /></a>
         </div>
         <div className={s.secondary}>
           <div className={s.socials}>

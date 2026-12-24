@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "@/sitePath";
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
 import { makeTilePattern, paintTileField, type FieldBounds } from "../VoxelPortrait/TileField";
@@ -8,7 +9,7 @@ import { paintSlideProgress } from "../VoxelPortrait/slideProgress";
 import s from "./Skills.module.scss";
 
 const shaderNumbers = [1, 2, 3, 5, 6, 7];
-const photos = shaderNumbers.map(number => `/shaders/shader${number}.webp`);
+const photos = shaderNumbers.map(number => sitePath(`/shaders/shader${number}.webp`));
 const photoLabels = shaderNumbers.map(number => `Shader ${String(number).padStart(2, "0")}`);
 const startingPhotos = [0, 3];
 const sizes = "(width < 600px) 65vw, (width <= 1100px) 56vw, (width <= 1280px) 50vw, 600px";
