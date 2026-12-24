@@ -1,0 +1,99 @@
+@use "../../styles/variables" as v;
+
+.layer {
+  --surface: radial-gradient(#54857042 .65px, transparent .9px) 0 0 / 3px 3px, #101916;
+  --ease: cubic-bezier(.76, 0, .18, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  color: var(--color-bg-primary);
+  touch-action: none;
+  // Release the page even if hydration fails.
+  animation: fallback 0s 7s forwards;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+  }
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-height);
+  transform: translateY(calc(50dvh - 50%));
+  display: grid;
+  grid-template-columns: calc(38% - var(--menu-button-size)) 22% repeat(4, 1fr);
+  background: var(--surface);
+  animation: expand .5s var(--ease) backwards;
+
+  > div {
+    box-shadow: inset 0 1px #efffea22, inset 0 -1px #efffea22, inset 1px 0 #efffea22;
+  }
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  text-align: right;
+  padding-right: clamp(12px, 2vw, 36px);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  overflow: hidden;
+  span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+}
+
+.item {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  padding-left: 1.4vw;
+  small { font: 600 10px/1 v.$mono; }
+}
+
+.layer[data-docking] {
+  animation: none;
+  &::before { animation: reveal .66s .69s var(--ease) both; }
+  .bar { animation: dock .84s .14s var(--ease) both, swap .26s .93s ease-out forwards; }
+  .track span { animation: wipe .62s .2s var(--ease) forwards; }
+  .status, .item { animation: lift .36s .55s ease-in forwards; }
+}
+
+@keyframes expand {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
+}
+@keyframes dock { to { transform: translateY(0); } }
+@keyframes wipe { to { transform: translateX(100%); } }
+@keyframes lift { to { opacity: 0; translate: 0 -12px; } }
+@keyframes reveal { to { clip-path: inset(100% 0 0); } }
+@keyframes swap { to { opacity: 0; } }
+@keyframes fallback { to { visibility: hidden; } }
+
+@media (width < 1080px) {
+  .bar { grid-template-columns: calc(45% - var(--menu-button-size)) 18% repeat(4, 1fr); }
+}
+@media (width < 900px) {
+  .bar { grid-template-columns: 58% 1fr; }
+  .item { display: none; }
+}
+@media (width < 600px) {
+  .bar { grid-template-columns: 64% 1fr; }
+  .status { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .layer { display: none; }
+}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { contact, navigation, profile, socials } from "@/data/portfolio";
+import { Preloader } from "./Preloader";
 import { scramble } from "../scramble";
 import s from "./Navbar.module.scss";
 
@@ -51,11 +52,19 @@ function Profession() {
   );
 }
 
+function BrandText() {
+  return (
+    <>
+      <span className={s.mark} aria-hidden="true">//</span>
+      <span className={s.name}>{profile.name.split(" ").map(part => <span key={part}>{part}</span>)}</span>
+    </>
+  );
+}
+
 function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <a href="#top" onClick={onClick} aria-label={profile.name + " — Home"} className={s.brand}>
-      <span className={s.mark} aria-hidden="true">//</span>
-      <span className={s.name}>{profile.name.split(" ").map(part => <span key={part}>{part}</span>)}</span>
+      <BrandText />
     </a>
   );
 }
@@ -150,6 +159,7 @@ export function Navbar() {
 
   return (
     <header className={s.nav} ref={header}>
+      <Preloader><span className={s.brand}><BrandText /></span></Preloader>
       <Brand />
       <Profession />
       <nav aria-label="Main navigation">
