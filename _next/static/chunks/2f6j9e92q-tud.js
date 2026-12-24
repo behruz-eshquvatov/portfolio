@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,62492,a=>{a.q("/_next/static/media/aven-logo.03fo19favkhun.png")},80014,a=>{a.q("/_next/static/media/gigaplay-logo.021qtlf2jhu50.png")}]);
