@@ -1,0 +1,30 @@
+.highlight {
+  [data-progress-label] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  :is([data-progress-active], [data-sweeping]) [data-progress-label]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    clip-path: inset(0 calc(100% - var(--highlight-fill, 0%)) 0 0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-sweeping] [data-progress-label]::before {
+      animation: sweep var(--highlight-sweep-duration) linear forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-progress-active] [data-progress-label]::before { clip-path: none; }
+    [data-sweeping] [data-progress-label]::before { content: none; }
+  }
+}
+
+@keyframes sweep {
+  to { clip-path: inset(0 0 0 100%); }
+}

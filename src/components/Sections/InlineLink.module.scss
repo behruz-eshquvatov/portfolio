@@ -1,0 +1,14 @@
+.link {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
+  }
+}

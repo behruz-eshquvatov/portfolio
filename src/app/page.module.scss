@@ -1,0 +1,78 @@
+@property --stack-surface-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.main {
+  --stack-roll-end: 60%;
+  --stack-fade-start: calc(var(--stack-roll-end) - 20%);
+  --stack-ink-switch: calc(var(--stack-roll-end) - 10%);
+  timeline-scope: --stack-bands;
+}
+
+.split {
+  --hero-card-width: calc(100vw * 234 / 1920);
+  --hero-photo-height: 25svh;
+  --hero-caption-height: calc(100vw * 56 / 1920);
+  --hero-ribbon-height: 52px;
+  display: grid;
+  grid-template-columns: 50% minmax(0, 1fr);
+
+}
+.right {
+  display: grid;
+  grid-template-rows: calc(var(--hero-photo-height) * 3) auto;
+  min-width: 0;
+}
+.ribbon {
+  display: grid;
+  min-width: 0;
+  height: var(--hero-ribbon-height);
+  overflow: hidden;
+  background: var(--color-text-primary);
+}
+.track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0;
+
+  > div {
+    display: flex;
+    align-items: center;
+    padding-left: 6px;
+    gap: 6px;
+  }
+  span {
+    background: var(--color-bg-primary);
+    padding: 6px 24px;
+    border-radius: 32px;
+    font: 650 17px/1.25 var(--font-display), sans-serif;
+    white-space: nowrap;
+    &:nth-child(odd) { background: var(--color-accent); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track { animation: loop 60s linear infinite; }
+}
+@keyframes loop { to { transform: translateX(-50%); } }
+@media (900px <= width < 1200px) and (orientation: landscape) {
+  .split {
+    --hero-card-width: 14vw;
+    --hero-photo-height: clamp(160px, 24svh, 22vw);
+    --hero-caption-height: 40px;
+  }
+}
+@media (width < 900px), (width <= 1100px) and (orientation: portrait) {
+  .split {
+    --hero-intro-height: clamp(192px, 29svh, 360px);
+    --hero-caption-height: clamp(34px, 5.2svh, 56px);
+    --hero-photo-height: clamp(120px, calc((100svh - var(--header-height) - var(--hero-intro-height)) / 2 - var(--hero-caption-height)), 68vw);
+    --hero-ribbon-height: 44px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .right { display: contents; }
+  .track span { font-size: 14px; padding: 5px 16px; }
+}

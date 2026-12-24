@@ -1,0 +1,32 @@
+@use "../../styles/mixins" as m;
+.header {
+  margin-bottom: 22px;
+  h2 {
+    font-size: clamp(32px, 3.1vw, 54px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin-top: 16px;
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      &[data-revealed="true"] {
+        animation: title-open .42s cubic-bezier(.22, 1, .36, 1);
+      }
+    }
+  }
+}
+@keyframes title-open {
+  from { clip-path: inset(0 0 30%); opacity: .65; transform: translateY(6px); }
+  to { clip-path: inset(0); opacity: 1; transform: translateY(0); }
+}
+.label {
+  @include m.row;
+  @include m.mono;
+  gap: 10px;
+  b {
+    font-weight: 600;
+  }
+  span {
+    color: var(--color-accent-ink);
+  }
+}

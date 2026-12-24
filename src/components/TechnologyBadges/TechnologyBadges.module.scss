@@ -1,0 +1,27 @@
+.badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+
+  li {
+    font: 11px/1.5 var(--font-mono);
+    background: var(--color-bg-secondary);
+    padding: 3px 6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    li[data-highlighted="true"] {
+      background-image: linear-gradient(var(--color-accent), var(--color-accent));
+      background-repeat: no-repeat;
+      animation: badge-highlight 400ms ease-out both;
+    }
+  }
+}
+
+@keyframes badge-highlight {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}

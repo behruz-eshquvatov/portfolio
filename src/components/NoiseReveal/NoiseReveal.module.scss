@@ -1,0 +1,33 @@
+.word {
+  position: relative;
+  display: inline-block;
+}
+
+.manual { display: inline-block; }
+
+.green, .ink { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-noise-active] .word:not([data-noise-revealed]):not(:focus-within):not(:has(a:hover)) {
+    color: var(--noise-pending, #deded5);
+
+    .green, .ink {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      mask: url("/textures/about-dither.png") repeat-y 0 0 / 2048px 8px;
+    }
+
+    .green {
+      color: var(--noise-accent, var(--color-accent));
+      mask-position: var(--green-mask-x, -1088px) 0;
+    }
+
+    .ink {
+      color: var(--noise-ink, var(--color-text-primary));
+      mask-position: var(--ink-mask-x, -1088px) 0;
+    }
+  }
+}

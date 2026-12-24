@@ -1,0 +1,71 @@
+@use "variables" as v;
+:root {
+  --cursor-default: url("/cursors/pointer.svg") 6 1, default;
+  --cursor-pointer: url("/cursors/arrow.svg") 12 1, pointer;
+  cursor: var(--cursor-default);
+  --header-height: 64px;
+  --color-bg-primary: #f2efe3;
+  --color-bg-secondary: #e8e2cf;
+  --color-text-primary: #111815;
+  --color-text-muted: #495950;
+  --color-border: #c9ccbe;
+  --color-accent: #70e91c;
+  --color-accent-ink: #215435;
+  --section-pad: clamp(28px, 3.6vw, 72px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: v.$sans;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), v.$sans;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+  font: inherit;
+}
+
+a[href], button, summary, [role="button"] {
+  cursor: var(--cursor-pointer);
+}
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 3px;
+}
+section,
+footer {
+  scroll-margin-top: var(--header-height);
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

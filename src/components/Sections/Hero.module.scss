@@ -1,0 +1,75 @@
+@use "../../styles/mixins" as m;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(12px, 3.2svh, 48px) var(--section-pad);
+  gap: clamp(18px, 3svh, 40px);
+
+  h1 {
+    font-size: clamp(36px, min(6.2vw, 11svh), 134px);
+    line-height: .76;
+    letter-spacing: -.03em;
+    font-weight: 800;
+  }
+}
+
+.actions {
+  @include m.row;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.top {
+  @include m.row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.status {
+  @include m.row;
+  @include m.mono;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #308347;
+}
+
+@media (width < 900px), (width <= 1100px) and (orientation: portrait) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    min-height: var(--hero-intro-height);
+    padding: clamp(14px, 2.4svh, 32px) clamp(14px, 4vw, 40px);
+    gap: 14px 6px;
+
+    h1 {
+      grid-area: 2 / 1;
+      align-self: end;
+      font-size: min(15vw, 8.5svh, 112px);
+      line-height: .82;
+    }
+  }
+
+  .top { display: contents; }
+  .status { grid-column: 1 / -1; font-size: clamp(10px, 1.6vw, 13px); }
+  .actions {
+    grid-area: 2 / 2;
+    align-self: end;
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+
+    a { padding-inline: 14px; }
+    a > span:nth-child(2) { font-size: clamp(10px, 3vw, 14px); gap: 4px; }
+  }
+}

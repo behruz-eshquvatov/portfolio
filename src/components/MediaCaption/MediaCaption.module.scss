@@ -1,0 +1,16 @@
+@use "../../styles/mixins" as m;
+
+.caption {
+  @include m.mono;
+  display: flex;
+  align-items: center;
+  gap: var(--caption-gap, 12px);
+  min-height: var(--caption-height, 48px);
+  padding-inline: var(--caption-padding, 16px);
+  background: var(--caption-background, #183027);
+  color: var(--caption-color, #eff4d5);
+  font-size: var(--caption-font-size, 12px);
+  font-weight: 600;
+}
+
+.detail { font-weight: 400; }
